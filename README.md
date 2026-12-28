@@ -1,3 +1,33 @@
+# Eddy RAM v2
+
+Launcher para Android TV 9 com limpeza de memória pelo controle remoto. A versão `0.6.0-ram.2` usa o pacote `br.eddy.tvhome.ram` e pode ficar instalada junto com o Eddy TV original.
+
+Segure **OK** na engrenagem e escolha **Limpar RAM**. A limpeza profunda permite selecionar os aplicativos, forçar a parada pelo ADB local e conferir quais processos voltaram após 2 e 15 segundos. Salve o que estiver fazendo antes de confirmar. A parada pode interromper a reprodução e os downloads.
+
+## Código do Eddy RAM
+
+O [patch do Eddy RAM v2](Eddy-RAM-v2.patch) cria uma pasta independente chamada `eddy-ram/` com o projeto Android, o instalador PowerShell, as licenças e os testes. Ele usa a base [c18b986](https://github.com/eddysangalli/CleanMyTCL-Android9/commit/c18b9869bd03a9337b834e24f851362cd5447b6e) e mantém intactos o launcher original e as ferramentas da TCL.
+
+Use o Git em uma pasta nova. No PowerShell, execute uma linha por vez e pare se houver erro.
+
+```powershell
+git clone --config core.autocrlf=false https://github.com/dev-tavares/Eddy-RAM.git
+Set-Location Eddy-RAM
+git apply --check Eddy-RAM-v2.patch
+git apply Eddy-RAM-v2.patch
+Set-Location eddy-ram
+```
+
+Abra a pasta `eddy-ram` no Android Studio ou leia o arquivo `eddy-ram/README.md` para detalhes de compilação, instalação e recuperação. A compilação usa JDK 17, SDK Android 34 e Gradle 8.7. A chave de assinatura e o APK não fazem parte do patch.
+
+A limpeza profunda depende de autorização ADB na própria TV. Só habilite a depuração em uma rede de confiança e confira a identificação da chave antes de aceitar.
+
+## Projeto de origem
+
+O Eddy RAM deriva do [Eddy TV 0.6.0](https://github.com/eddysangalli/CleanMyTCL-Android9/tree/v0.6.0/launcher). A documentação abaixo descreve o projeto original e seus próprios comandos de instalação.
+
+---
+
 # CleanMyTCL-Android9
 
 > Community-driven Android TV 9 optimization and lightweight launcher project for TCL televisions, with tested device profiles, reversible debloating and performance benchmarks.
